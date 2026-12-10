@@ -1,6 +1,6 @@
 {
   "name": "@ai-zen/fake-llm",
-  "version": "0.1.0-alpha.0",
+  "version": "0.0.1",
   "description": "Scripted fake LLM endpoint for agent tests: hand it a conversation script and it replays each assistant turn as an OpenAI- or Anthropic-shaped SSE stream, refusing requests that drifted from the script.",
   "keywords": [
     "llm",
@@ -24,7 +24,8 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "sideEffects": false,
   "engines": {

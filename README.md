@@ -4,7 +4,11 @@ A scripted stand-in for an LLM provider in tests. Hand it a conversation script 
 
 [![npm](https://img.shields.io/npm/v/@ai-zen/fake-llm)](https://www.npmjs.com/package/@ai-zen/fake-llm)
 [![node](https://img.shields.io/node/v/@ai-zen/fake-llm)](https://www.npmjs.com/package/@ai-zen/fake-llm)
-[![license](https://img.shields.io/npm/l/@ai-zen/fake-llm)](./LICENSE)
+[![types](https://img.shields.io/npm/types/@ai-zen/fake-llm)](https://github.com/ai-zen/fake-llm/blob/main/src/types.ts)
+[![runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)](https://github.com/ai-zen/fake-llm/blob/main/package.json)
+[![license](https://img.shields.io/npm/l/@ai-zen/fake-llm)](https://github.com/ai-zen/fake-llm/blob/main/LICENSE)
+
+English · [简体中文](https://github.com/ai-zen/fake-llm/blob/main/README.cn.md)
 
 ## Install
 
@@ -130,6 +134,13 @@ While it runs: `llm.requests` keeps every arrival in order (`protocol`, parsed `
 ## Without a server
 
 `buildOpenAiFrames(turn, { chunkSize: 2 })` and `buildAnthropicFrames(turn, { ping: true })` turn one turn into frames with no HTTP involved — for tests that assert on split points. `serializeFrame` renders a frame the way it goes on the wire, `splitText` and `resolveChunking` are exported for the same reason.
+
+## Documentation
+
+- [`docs/scripting.md`](https://github.com/ai-zen/fake-llm/blob/main/docs/scripting.md) — every field of a script turn, how splitting works, and the rules alignment follows
+- [`docs/protocols.md`](https://github.com/ai-zen/fake-llm/blob/main/docs/protocols.md) — the exact frame sequence one turn becomes in each protocol, streamed and not, copied from real runs
+- [`CHANGELOG.md`](https://github.com/ai-zen/fake-llm/blob/main/CHANGELOG.md) — what changed, per version
+- [`CONTRIBUTING.md`](https://github.com/ai-zen/fake-llm/blob/main/CONTRIBUTING.md) · [`SECURITY.md`](https://github.com/ai-zen/fake-llm/blob/main/SECURITY.md)
 
 ## What it does not do
 
