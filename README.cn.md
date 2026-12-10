@@ -129,7 +129,7 @@ const anthropic = new Anthropic({ apiKey: "unused", baseURL: llm.anthropic.baseU
 | `protocol` | `both` | 只挂 `openai`、只挂 `anthropic`，或都挂 |
 | `ping` | `false` | `message_start` 之后插一条 `event: ping` |
 
-运行期间：`llm.requests` 按到达顺序留着每一次（`protocol`、解析后的 `body`、`headers`、`turnIndex`、`aborted`、`truncated`、`mismatch`），`llm.hold(true)` 收下请求但不应答，`await llm.close()` 放开一切并停止监听。
+运行期间：`llm.requests` 按到达顺序留着每一次（`protocol`、解析后的 `body`、`headers`、`turnIndex`、`aborted`、`truncated`、`mismatch`），`llm.hold(true)` 收下请求但不应答，`await llm.close()` 放开一切并停止监听。忘了 `close()` 进程不会退出——原因就是那个监听中的 socket，在测试运行器里表现为一套永远结束不了的用例。
 
 ## 不起服务也能用
 

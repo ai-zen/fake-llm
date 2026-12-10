@@ -129,7 +129,7 @@ The same details land on `llm.requests[n].mismatch`, so a test can assert on the
 | `protocol` | `both` | Serve `openai`, `anthropic`, or both |
 | `ping` | `false` | Insert `event: ping` after `message_start` |
 
-While it runs: `llm.requests` keeps every arrival in order (`protocol`, parsed `body`, `headers`, `turnIndex`, `aborted`, `truncated`, `mismatch`), `llm.hold(true)` receives requests without answering them, and `await llm.close()` releases everything and stops listening.
+While it runs: `llm.requests` keeps every arrival in order (`protocol`, parsed `body`, `headers`, `turnIndex`, `aborted`, `truncated`, `mismatch`), `llm.hold(true)` receives requests without answering them, and `await llm.close()` releases everything and stops listening. A test that forgets `close()` keeps the process alive — the listening socket is the reason, and in a test runner it looks like a suite that never exits.
 
 ## Without a server
 
