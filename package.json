@@ -1,0 +1,60 @@
+{
+  "name": "@ai-zen/fake-llm",
+  "version": "0.1.0-alpha.0",
+  "description": "Scripted fake LLM endpoint for agent tests: hand it a conversation script and it replays each assistant turn as an OpenAI- or Anthropic-shaped SSE stream, refusing requests that drifted from the script.",
+  "keywords": [
+    "llm",
+    "fake",
+    "mock",
+    "sse",
+    "streaming",
+    "openai",
+    "anthropic",
+    "agent",
+    "testing"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "clean": "rimraf ./dist",
+    "prebuild": "npm run clean",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "author": "LZQCN",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ai-zen/fake-llm.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ai-zen/fake-llm/issues"
+  },
+  "homepage": "https://github.com/ai-zen/fake-llm",
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^0.71.0",
+    "@types/node": "^24.12.2",
+    "openai": "^6.9.0",
+    "rimraf": "^6.1.4",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  }
+}
