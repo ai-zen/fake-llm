@@ -128,7 +128,7 @@ export interface FakeLlmRequest {
   /** 请求体，解析过但没有归一化 */
   readonly body: FakeLlmRequestBody | null;
   readonly headers: Readonly<Record<string, string | string[] | undefined>>;
-  /** 这一轮的轮次；剧本用尽时是 null */
+  /** 这一轮的轮次；剧本用尽时是 null。校验没过的那一次也记在这一轮上 */
   readonly turnIndex: number | null;
   /** 客户端在响应写完之前挂断 */
   readonly aborted: boolean;

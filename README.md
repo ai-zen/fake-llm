@@ -78,7 +78,7 @@ const anthropic = new Anthropic({ apiKey: "unused", baseURL: llm.anthropic.baseU
 
 Request *n* (counted from 0 in arrival order) is answered with the *n*-th `assistant` turn — the request body does not choose the line. Alignment is compared from the tail, so a client that trims early history still matches; the newest turn must be there and must be identical. Assistant messages inside the request are never compared: that history is what the client rebuilt from our frames, and trimming it is its right.
 
-Requests beyond the script get a 400 with code `script_exhausted`. Every arrival consumes a turn, including one that failed verification.
+Requests beyond the script get a 400 with code `script_exhausted`. A request that fails verification does not consume its turn: fix the messages, retry, and the same line is still waiting (an arrival in between claims the ordering, and then the turn is spent).
 
 ## What one turn becomes
 

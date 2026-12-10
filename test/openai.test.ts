@@ -275,6 +275,27 @@ describe("剧本对齐", () => {
     }
   });
 
+  it("校验失败不消耗剧本：改对之后重试拿到同一轮", async () => {
+    const llm = await startFakeLlm({
+      script: [
+        { role: "user", content: "hi" },
+        { role: "assistant", content: "答" },
+      ],
+    });
+    try {
+      const wrong = await postOpenAi(llm, { stream: true, messages: [{ role: "user", content: "错的" }] });
+      expect(wrong.status).toBe(400);
+      await wrong.text();
+
+      const right = await postOpenAi(llm, { stream: true, messages: [{ role: "user", content: "hi" }] });
+      expect(right.status).toBe(200);
+      expect(contentOf(parseSse(await right.text()))).toBe("答");
+      expect(llm.requests[1]?.turnIndex).toBe(0);
+    } finally {
+      await llm.close();
+    }
+  });
+
   it("verify:false 放行任何请求", async () => {
     const llm = await startFakeLlm({
       script: [{ role: "user", content: "说好的" }, { role: "assistant", content: "好" }],

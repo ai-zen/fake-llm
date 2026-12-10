@@ -153,6 +153,9 @@ export async function startFakeLlm(options: FakeLlmOptions): Promise<FakeLlm> {
       const mismatch = expected === undefined ? null : compareRequest(expected, actual);
       if (mismatch !== null) {
         record.mismatch = mismatch;
+        // 这一轮没拿到台词，把指针退回去：改对之后重试，拿到的还是同一轮。
+        // 中间已经有别的请求到达时退不了（那时谁拿哪一条已经定了），这一轮就算用掉
+        if (reserved === index + 1) reserved = index;
         answerJson(400, errorPayload(protocol, 400, mismatch.message, "script_mismatch", mismatch));
         return;
       }
